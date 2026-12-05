@@ -1,0 +1,21 @@
+export const labGuides = [
+  { id: "rt010", title: "RT 010 · Nivel", concept: "nivel", diagram: "tank", experiment: "tank", source: "S05 2–10",
+    roles: "W/X nivel [cm], Y pompă, Z deschiderea evacuării. Senzorul de presiune reflectă coloana de lichid.",
+    observation: "Din treapta manuală se observă o rampă până la preaplin. Comparația PI folosește în suport Kp=25 și Tn de 10 s, apoi 5 s." },
+  { id: "rt020", title: "RT 020 · Debit", concept: "debit", diagram: "rt020", experiment: "loop", source: "S06 2–13",
+    roles: "X [L/h] de la senzorul cu turbină. Circuitul include electrovalvă proporțională și pompă.",
+    observation: "Încercarea deschisă produce o schimbare rapidă de debit. Ideea se reproduce cu un PT1 rapid, fără a interpreta parametrii ca o calibrare a standului." },
+  { id: "rt030", title: "RT 030 · Presiune", concept: "presiune", diagram: "rt030", experiment: "loop", source: "S07 2–8",
+    roles: "X [bar] de la traductorul de presiune, Y comandă compresor, Z electrovalvă de evacuare.",
+    observation: "Treapta manuală la Y arată un platou. Deschiderea evacuării este o perturbare de sarcină." },
+  { id: "rt040", title: "RT 040 · Temperatură", concept: "termic", diagram: "rt040", experiment: "lags", source: "S08 2–9",
+    roles: "X temperatura măsurată în T1/T2/T3. Y încălzire/răcire Peltier, Z ventilator.",
+    observation: "Senzorul T1, aproape de Peltier, are comportare aproximativ PT1. Pentru T2/T3 apar întârzieri și dinamică de ordin superior." },
+  { id: "rt050", title: "RT 050 · Turație", concept: "actionari", diagram: "rt050", experiment: "loop", source: "S09 2–9",
+    roles: "X [rpm], motor și volantă în proces, senzor inductiv, generator de sarcină.",
+    observation: "Turația ajunge la platou după treapta manuală. Comanda mică poate rămâne sub pragul motorului." },
+  { id: "rt060", title: "RT 060 · Poziție", concept: "actionari", diagram: "rt060", experiment: "loop", source: "S10 2–7",
+    roles: "X poziția căruciorului, Y motor reversibil, măsurare rotativă și limitatoare de cursă.",
+    observation: "La comandă constantă, poziția parcurge o rampă până la opritor. Saturația de cursă diferă de un integrator ideal." },
+] as const;
+

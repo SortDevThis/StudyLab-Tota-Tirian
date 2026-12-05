@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.audit/
+/portabil/
+/pages-dist/
+/StudyLab-portabil.zip
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/

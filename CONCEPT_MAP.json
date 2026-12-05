@@ -1,0 +1,347 @@
+{
+  "nodes": [
+    {
+      "id": "sar",
+      "title": "Sistemul cu reacție negativă",
+      "chapter": "C1",
+      "priority": "P0",
+      "source": "S01 5–8, 17–18; S11 11–12",
+      "prerequisites": []
+    },
+    {
+      "id": "transfer",
+      "title": "Modele și funcții de transfer",
+      "chapter": "C1",
+      "priority": "P0",
+      "source": "S01 9–13, 17–18",
+      "prerequisites": [
+        "sar"
+      ]
+    },
+    {
+      "id": "pt1",
+      "title": "Semnale, integrator și PT1",
+      "chapter": "C1",
+      "priority": "P0",
+      "source": "S01 10–16; S07 4; S11 11, 14–16",
+      "prerequisites": [
+        "transfer"
+      ]
+    },
+    {
+      "id": "stability",
+      "title": "Stabilitate și performanțe",
+      "chapter": "C1",
+      "priority": "P0",
+      "source": "S01 12–16; S02 4–6, 11–12; S11 11, 14–16",
+      "prerequisites": [
+        "pt1"
+      ]
+    },
+    {
+      "id": "pid",
+      "title": "Regulatoare P, PI și PID",
+      "chapter": "C2",
+      "priority": "P0",
+      "source": "S02 4–6, 11–12, 16, 19–20; S06 7–12",
+      "prerequisites": [
+        "sar",
+        "pt1"
+      ]
+    },
+    {
+      "id": "nivel",
+      "title": "Reglarea nivelului",
+      "chapter": "C2",
+      "priority": "P0",
+      "source": "S02 8–13; S05 2–10",
+      "prerequisites": [
+        "pid"
+      ]
+    },
+    {
+      "id": "debit",
+      "title": "Reglarea debitului și de raport",
+      "chapter": "C2",
+      "priority": "P0",
+      "source": "S02 1–7; S06 2–13",
+      "prerequisites": [
+        "nivel"
+      ]
+    },
+    {
+      "id": "presiune",
+      "title": "Reglarea presiunii",
+      "chapter": "C2",
+      "priority": "P0",
+      "source": "S02 13–16; S07 2–9",
+      "prerequisites": [
+        "nivel"
+      ]
+    },
+    {
+      "id": "termic",
+      "title": "Temperatură și cascadă",
+      "chapter": "C2",
+      "priority": "P0",
+      "source": "S02 17–22; S08 2–9",
+      "prerequisites": [
+        "pt1",
+        "pid"
+      ]
+    },
+    {
+      "id": "concentratie",
+      "title": "Concentrație, diluție și reacție",
+      "chapter": "C2",
+      "priority": "P1",
+      "source": "S02 22–28",
+      "prerequisites": [
+        "debit",
+        "nivel"
+      ]
+    },
+    {
+      "id": "actionari",
+      "title": "Turație și poziție",
+      "chapter": "C2",
+      "priority": "P1",
+      "source": "S02 28–35; S09 2–9; S10 2–7",
+      "prerequisites": [
+        "pt1",
+        "pid"
+      ]
+    },
+    {
+      "id": "masurare",
+      "title": "Traductoare și reglare în puncte",
+      "chapter": "C2",
+      "priority": "P1",
+      "source": "S02 7, 13, 16, 22; S05 9–10; S08 7–9; S11 5–12",
+      "prerequisites": [
+        "sar"
+      ]
+    },
+    {
+      "id": "ierarhie",
+      "title": "Ierarhie, SC și DDC",
+      "chapter": "C3",
+      "priority": "P0",
+      "source": "S03 1–2, 7–9, 17–18",
+      "prerequisites": [
+        "sar",
+        "pid"
+      ]
+    },
+    {
+      "id": "digital",
+      "title": "PID numeric și eșantionare",
+      "chapter": "C3",
+      "priority": "P0",
+      "source": "S03 2–7",
+      "prerequisites": [
+        "pid"
+      ]
+    },
+    {
+      "id": "identificare",
+      "title": "Identificare, validare și optimizare",
+      "chapter": "C3",
+      "priority": "P1",
+      "source": "S03 7–9; S11 14–18",
+      "prerequisites": [
+        "pt1",
+        "ierarhie"
+      ]
+    },
+    {
+      "id": "coordonare",
+      "title": "Descentralizare și coordonarea optimizării",
+      "chapter": "C3",
+      "priority": "P2",
+      "source": "S03 9–17",
+      "prerequisites": [
+        "identificare"
+      ]
+    },
+    {
+      "id": "turnare",
+      "title": "Turnarea continuă și fisurarea",
+      "chapter": "C4",
+      "priority": "P0",
+      "source": "S04 1–5, 7–9",
+      "prerequisites": [
+        "sar"
+      ]
+    },
+    {
+      "id": "rn",
+      "title": "Semnătura termică și rețelele neuronale",
+      "chapter": "C4",
+      "priority": "P1",
+      "source": "S04 7–13",
+      "prerequisites": [
+        "turnare"
+      ]
+    },
+    {
+      "id": "fuzzy",
+      "title": "Regulatorul fuzzy",
+      "chapter": "C4",
+      "priority": "P0",
+      "source": "S04 16–20",
+      "prerequisites": [
+        "turnare"
+      ]
+    },
+    {
+      "id": "rnsdf",
+      "title": "RN–SDF, referințe și PLC",
+      "chapter": "C4",
+      "priority": "P0",
+      "source": "S04 13–25; S03 17–18",
+      "prerequisites": [
+        "turnare",
+        "fuzzy",
+        "ierarhie"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "sar",
+      "to": "transfer",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "transfer",
+      "to": "pt1",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pt1",
+      "to": "stability",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "sar",
+      "to": "pid",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pt1",
+      "to": "pid",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pid",
+      "to": "nivel",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "nivel",
+      "to": "debit",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "nivel",
+      "to": "presiune",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pt1",
+      "to": "termic",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pid",
+      "to": "termic",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "debit",
+      "to": "concentratie",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "nivel",
+      "to": "concentratie",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pt1",
+      "to": "actionari",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pid",
+      "to": "actionari",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "sar",
+      "to": "masurare",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "sar",
+      "to": "ierarhie",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pid",
+      "to": "ierarhie",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pid",
+      "to": "digital",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "pt1",
+      "to": "identificare",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "ierarhie",
+      "to": "identificare",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "identificare",
+      "to": "coordonare",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "sar",
+      "to": "turnare",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "turnare",
+      "to": "rn",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "turnare",
+      "to": "fuzzy",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "turnare",
+      "to": "rnsdf",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "fuzzy",
+      "to": "rnsdf",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "ierarhie",
+      "to": "rnsdf",
+      "relation": "prerequisite"
+    }
+  ]
+}
