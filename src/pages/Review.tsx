@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Exhibit } from "../components/Scheme";
 import { Header, Icon, Panel, Source } from "../components/Shared";
+import { MathText } from "../components/MathText";
 import { lessonById, questionById, questions } from "../data";
 import { recap } from "../data/review";
 import { recentMistakes, reviewDue } from "../engines/study";
@@ -52,7 +53,7 @@ export function LastMinute({progress,go}:{progress:Progress;go:(path:string)=>vo
       <button className="secondary" onClick={()=>window.print()}>Imprimă / salvează PDF</button></div>
     <Panel title="Traseu rapid">
       <p>{minutes===15?"5 min buclă și modele, 5 min calcule, 5 min RN–SDF și două răspunsuri din memorie.":minutes===30?"10 min buclă și modele, 10 min reglare și PID numeric, 10 min ierarhie, RN–SDF și erorile proprii.":"15 min scheme, 15 min bilanțuri, 15 min control numeric, 10 min RN–SDF și 5 min greșeli."}</p>
-      <div className="twocol">{visible.map(item=><div className="recap-item" key={item.title}><h3>{item.title}</h3><p>{item.text}</p><Source value={item.source}/></div>)}</div>
+      <div className="twocol">{visible.map(item=><div className="recap-item" key={item.title}><h3>{item.title}</h3><p><MathText text={item.text}/></p><Source value={item.source}/></div>)}</div>
     </Panel>
     <Panel title="Scheme din memorie"><p className="no-print">Ascunde etichetele, urmărește semnalul și numește blocurile.</p>
       <Exhibit id="sar"/>{minutes>=30&&<Exhibit id="rnsdf"/>}{minutes===60&&<Exhibit id="cascade"/>}</Panel>

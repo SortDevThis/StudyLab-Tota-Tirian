@@ -123,7 +123,11 @@ progress::-moz-progress-bar { background: var(--mint); border-radius: 999px; }
 .lesson-title { font-size: clamp(1.45rem,3vw,2.3rem); overflow-wrap: anywhere; }
 .lesson h3 { margin-top: 8px; }
 .lesson .math { margin-bottom: 6px; }
-.math { display: block; font-family: "Cascadia Mono", Consolas, monospace; background: #121a2a; border: 1px solid #304259; border-left: 3px solid #64bfb1; color: #cdf6ee; padding: 12px 14px; border-radius: 7px; line-height: 1.5; overflow-wrap: anywhere; }
+.math { display: block; background: #121a2a; border: 1px solid #304259; border-left: 3px solid #64bfb1; color: #cdf6ee; padding: 12px 14px; border-radius: 7px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; }
+.math-inline { display: inline-block; vertical-align: baseline; }
+.math-display { display: block; overflow-x: auto; padding: .3em 0; font-size: 1.16em; }
+.math-display math { text-align: left; }
+.math-display + .math-display { margin-top: .15em; }
 .source { font-size: .82rem; color: #9eafca; line-height: 1.5; }
 .source ul { margin-block: 4px; padding-left: 20px; }
 .source a { color: #a1e4d7; text-underline-offset: 3px; }

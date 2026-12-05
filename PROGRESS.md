@@ -39,4 +39,12 @@ Formatul, ora și subiectele examenului nu sunt confirmate în materiale. Panoul
 
 ## Pregătire GitHub Pages
 
-Proiectul este inițializat ca repository Git local pe ramura `main`. Workflow-ul publică numai rezultatul static generat, iar arhiva portabilă și fișierele temporare sunt ignorate de Git. Am verificat local deschiderea aplicației și a documentelor sub un URL cu subdirector, ca la un proiect Pages. Publicarea efectivă rămâne de făcut în repository-ul ales pe GitHub.
+Proiectul este în repository-ul GitHub `SortDevThis/StudyLab-Tota-Tirian`, pe ramura `main`. Workflow-ul publică numai rezultatul static generat, iar arhiva portabilă și fișierele temporare sunt ignorate de Git.
+
+## Publicarea verificată
+
+Prima rulare a construit aplicația și a primit 404 la publicare, deoarece Pages era dezactivat. Am setat GitHub Actions ca sursă și am relansat rularea. Încercarea a doua a trecut. Am deschis panoul StudyLab și ghidul pe adresele publicate. [Aplicația publicată](https://sortdevthis.github.io/StudyLab-Tota-Tirian/) · [Rularea GitHub Actions](https://github.com/SortDevThis/StudyLab-Tota-Tirian/actions/runs/47527040197/attempts/2)
+
+## Notație matematică
+
+Lecțiile, calculele, problemele, laboratoarele și fișele de recapitulare afișează ecuațiile în MathML. Formulele lungi au spațiu propriu, iar notația scurtă se integrează în text. Am verificat exemplele și substituțiile cu KaTeX, compilarea, aplicația în browser și exporturile pentru arhiva offline și GitHub Pages. Testele au trecut 30/30.

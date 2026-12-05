@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { format, Header, Panel, Source } from "../components/Shared";
+import { MathExpression } from "../components/MathText";
 import { formulas } from "../data/formulas";
 import { problems } from "../data/problems";
 import { parseNumber } from "../engines/study";
@@ -57,9 +58,9 @@ function ProblemBody({problem,record,abandon}:{
       <strong>{correct?"Corect":"Verifică din nou"}</strong><p>{correct?formula.interpretation:formula.trap}</p>
     </div>}
     {hints>=1&&<div className="feedback"><strong>1 · Conceptul</strong><p>{problem.idea}</p></div>}
-    {hints>=2&&<div className="feedback"><strong>2 · Formula</strong><p className="math">{formula.expression}</p></div>}
+    {hints>=2&&<div className="feedback"><strong>2 · Formula</strong><p className="math"><MathExpression latex={formula.expression} display/></p></div>}
     {hints>=3&&<div className="feedback"><strong>3 · Primul pas</strong><p>{problem.start}</p></div>}
-    {(hints>=4||finished)&&<div className="feedback"><strong>Rezolvare</strong><p className="math">{result.substitution} = {format(result.value)} {unit}</p>
+    {(hints>=4||finished)&&<div className="feedback"><strong>Rezolvare</strong><p className="math"><MathExpression latex={result.substitution + " = " + format(result.value).replace(",", "{,}")} display/>Unitate · {unit}</p>
       <p>{result.steps} {formula.interpretation}</p><p>{formula.trap}</p></div>}
     <div className="actions"><button className="secondary" onClick={newVariant}>Altă variantă</button>
       {!finished&&<button className="text-button" onClick={()=>abandon(problem.id,true)}>Marchează pentru reluare</button>}</div>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { HeroDiagram } from "../components/HeroDiagram";
 import { Header, Icon, Panel, Priority, Source } from "../components/Shared";
 import { PracticeQuestion } from "../components/Question";
+import { MathText } from "../components/MathText";
 import { chapters, diagnosticIds, lessonById, lessons, questionById, questions, schedules } from "../data";
 import type { Lesson, Question } from "../data";
 import { EXAM_DAY, EXAM_DAY_END, fromAnswer, mastery, nextLesson, recentMistakes, shuffle } from "../engines/study";
@@ -141,25 +142,25 @@ function LessonBody({ lesson, go, progress, record, mark, diagram, renderTest }:
       <h3>De ce contează</h3><p>{lesson.reason}</p>
       {!!lesson.prereqs.length && <div className="actions"><span className="muted">Prerechizite</span>{lesson.prereqs.map(id => <button className="secondary small" key={id}
         onClick={() => go("academia/"+id)}>{lessonById[id].title}</button>)}</div>}
-      <h3>Pe înțelesul tău</h3><p>{lesson.simple}</p>
-      <h3>Exemplu intuitiv</h3><p>{lesson.extra}</p>
+      <h3>Pe înțelesul tău</h3><p><MathText text={lesson.simple}/></p>
+      <h3>Exemplu intuitiv</h3><p><MathText text={lesson.extra}/></p>
       <div className="actions"><button className="secondary" onClick={() => {setHelp(!help); if (!help) mark(lesson.id, true);}}>Nu am înțeles</button>
       <button className="secondary" onClick={() => setExtra(!extra)}>Mai dă-mi un exemplu</button></div>
-      {help && <div className="feedback"><p>{lesson.simple}</p><p><strong>Poți porni de aici</strong> · {lesson.exercise}</p>{lesson.prereqs.map(id => <button className="text-button" key={id} onClick={() => go("academia/"+id)}>{lessonById[id].title} <Icon name="arrow" size={14}/></button>)}</div>}
+      {help && <div className="feedback"><p><MathText text={lesson.simple}/></p><p><strong>Poți porni de aici</strong> · <MathText text={lesson.exercise}/></p>{lesson.prereqs.map(id => <button className="text-button" key={id} onClick={() => go("academia/"+id)}>{lessonById[id].title} <Icon name="arrow" size={14}/></button>)}</div>}
       {extra && <div className="feedback"><strong>Aplică singur</strong><p>{extraExample.prompt}</p>
         <details><summary>Răspuns și explicație</summary><p>{extraExample.answer.replaceAll("~", " → ")}. {extraExample.explanation}</p></details><Source value={extraExample.source}/></div>}
     </Panel>
-    <Panel title="Explicația tehnică"><p>{lesson.theory}</p>{diagram}
-      <h3>Formule și variabile</h3><p className="math">{lesson.formula}</p>
-      <h3>Exemplu rezolvat</h3><p>{lesson.worked}</p>
+    <Panel title="Explicația tehnică"><p><MathText text={lesson.theory}/></p>{diagram}
+      <h3>Formule și variabile</h3><p className="math"><MathText text={lesson.formula}/></p>
+      <h3>Exemplu rezolvat</h3><p><MathText text={lesson.worked}/></p>
       <div className="actions"><button className="secondary" onClick={() => go(practical[lesson.id] ?? "laborator/"+lesson.diagram)}>Arată-mi practic</button>
         <button className="primary" onClick={() => setShowQuiz(!showQuiz)}>{showQuiz ? "Ascunde mini-testul" : "Verifică dacă am înțeles"}</button></div>
     </Panel>
     {showQuiz && <Panel title="Exercițiu și mini-test">
-      <p>{lesson.exercise}</p>
+      <p><MathText text={lesson.exercise}/></p>
       <PracticeSession key={lesson.id} items={lessonQuestions} mode="lecție" record={record} renderDiagram={renderTest} />
     </Panel>}
-    <Panel title="Răspuns de examen și rezumat"><p>{lesson.oral}</p><p><strong>Ideea de reținut</strong> · {lesson.summary}</p>
+    <Panel title="Răspuns de examen și rezumat"><p><MathText text={lesson.oral}/></p><p><strong>Ideea de reținut</strong> · <MathText text={lesson.summary}/></p>
       <Source value={lesson.source}/>
       <button className="primary" onClick={() => go("academia/"+nextLesson(progress, lesson.id).id)}>Următoarea lecție <Icon name="arrow" size={16}/></button></Panel>
   </article>;

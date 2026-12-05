@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { format, Header, Panel, Source } from "../components/Shared";
+import { MathExpression, MathText } from "../components/MathText";
 import { lessons } from "../data";
 import { formulas } from "../data/formulas";
 import type { Formula } from "../data/formulas";
@@ -38,7 +39,7 @@ export function Calculator({ formula, record }: { formula: Formula; record: (att
         <button type="button" className="primary" onClick={verify} disabled={checked !== null || !Number.isFinite(parseNumber(answer))}>Verifică</button></div>}
       {(!inverse || checked !== null) && <div className={"feedback " + (checked === false ? "bad" : "good")}>
         <strong>{checked === null ? "Rezultat" : checked ? "Corect" : "De revăzut"} · {format(result.value)} {formula.unit}</strong>
-        <p className="math">{result.substitution}</p><p>{result.steps} {formula.interpretation}</p>
+        <p className="math"><MathExpression latex={result.substitution} display/></p><p>{result.steps} {formula.interpretation}</p>
       </div>}</>}
   </div>;
 }
@@ -53,12 +54,12 @@ export function Formulas({ record, selectedId }: { record: (attempt: Attempt) =>
       <Panel title="Calculatoare"><label className="field">Caută o formulă<input type="search" value={search} onChange={event => setSearch(event.target.value)}/></label>
         <div className="selection">{visible.map(item => <button key={item.id} className={item.id === formula?.id ? "active" : ""} onClick={() => select(item.id)}>{item.title}</button>)}
           {!visible.length && <p className="muted">Nicio formulă găsită.</p>}</div></Panel>
-      {formula && <Panel title={formula.title} key={formula.id}><p className="math">{formula.expression}</p><p>{formula.conditions}</p>
+      {formula && <Panel title={formula.title} key={formula.id}><p className="math"><MathExpression latex={formula.expression} display/></p><p>{formula.conditions}</p>
         <p className="muted"><strong>Verifică</strong> · {formula.trap}</p><Calculator formula={formula} record={record}/><Source value={formula.source}/>
       </Panel>}
     </div>
     <Panel title="Formular pe lecții"><div className="list">{lessons.map(lesson => <details key={lesson.id}><summary>{lesson.title}</summary>
-      <p className="math">{lesson.formula}</p><p>{lesson.worked}</p><Source value={lesson.source}/></details>)}</div></Panel>
+      <p className="math"><MathText text={lesson.formula}/></p><p><MathText text={lesson.worked}/></p><Source value={lesson.source}/></details>)}</div></Panel>
   </>;
 }
 

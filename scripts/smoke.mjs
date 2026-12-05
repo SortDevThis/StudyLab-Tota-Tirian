@@ -59,6 +59,8 @@ try {
   await button("Învață · Sistemul cu reacție negativă").click();
   await heading("Academia");
   await expect(page.getByRole("heading",{name:"Sistemul cu reacție negativă",exact:true})).toBeVisible();
+  await expect(page.locator(".lesson .math-display mfrac").first()).toBeVisible();
+  await expect(page.locator(".lesson .math-display msub").first()).toBeVisible();
   await button("Nu am înțeles").click();
   await button("Mai dă-mi un exemplu").click();
   await expect(page.getByText("Aplică singur",{exact:true})).toBeVisible();
@@ -68,6 +70,7 @@ try {
 
   await nav("Formule");
   await heading("Formule și calculatoare");
+  await expect(page.locator(".calculator math mfrac").first()).toBeVisible();
   await expect(page.getByText("Rezultat · 0,8571 ieșire/intrare",{exact:true})).toBeVisible();
   await button("Calculez eu").click();
   await page.getByLabel("Rezultatul tău (ieșire/intrare)").fill("0,8571");

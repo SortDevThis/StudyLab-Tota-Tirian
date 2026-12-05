@@ -106,7 +106,7 @@ Progresul pornește de la zero și se salvează în profilul browserului tău. D
 }
 
 $licensePath = Join-Path $stage 'LICENTE.txt'
-$licenseNotes = foreach ($dependency in @('react', 'react-dom', 'scheduler', 'vite')) {
+$licenseNotes = foreach ($dependency in @('react', 'react-dom', 'scheduler', 'katex', 'vite')) {
     $folder = Join-Path (Join-Path $repo 'node_modules') $dependency
     $license = Get-ChildItem -LiteralPath $folder -File -Filter 'LICENSE*' | Select-Object -First 1
     if ($license) {

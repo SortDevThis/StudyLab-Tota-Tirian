@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Chart, palette } from "../components/Chart";
 import { Exhibit } from "../components/Scheme";
+import { MathExpression } from "../components/MathText";
 import { format, Header, Panel, Source } from "../components/Shared";
 import { labGuides } from "../data/labs";
 import { closedLoop, defaults, fuzzyExample, pt1, tankSeries, twoLags } from "../simulations/models";
@@ -91,7 +92,8 @@ function Loop({mode,record,plant="PT1"}:SimProps & {plant?: LoopSettings["plant"
         <strong>t={format(cursor)} s · y={format(current.y)} · u={format(current.u)}</strong></div>
       <Slider name="Cursor" unit="s" min={0} max={config.duration} step={.1} value={cursor} change={setCursor}/>
       <p className="muted" aria-live="polite">La {config.duration} s · y={format(final.y)} · eroare={format(config.reference-final.y)}{overshoot===null?"":" · vârf peste r="+format(overshoot)+"%"}</p>
-      <p className="math">{config.plant==="PT1"?"T·ẏ=K(u+d)−y":"ẏ=K(u+d)"} · e=r−y · u limitată la ±{format(config.limit)}</p>
+      <p className="math"><MathExpression latex={config.plant==="PT1" ? String.raw`T\dot y=K(u+d)-y` : String.raw`\dot y=K(u+d)`} display/>
+        <MathExpression latex={String.raw`e=r-y`}/> · Comanda este limitată la ±{format(config.limit)}.</p>
       <p className="muted">Model pedagogic normalizat. Evoluția plantei între eșantioane este calculată exact pentru intrare constantă la pas de {format(config.dt)} s. I are protecție la acumulare în saturație, iar D filtrată acționează pe măsurare. Perturbația d se adaugă la intrarea plantei.</p>
     </div></div>
   </div>;
@@ -119,7 +121,7 @@ function Tank({mode,record}:SimProps) {
     </div><div className="lab-plot">
       <Chart xLabel="t [s]" yLabel="L [m]" series={[{name:"Model ales",color:palette.y,points},{name:"Evacuare constantă · I",color:palette.r,points:openTank,dash:true}]}/>
       <div className="tank-display"><div className="tank-vessel"><div style={{height:Math.min(100,last*60)+"%"}}/></div><div><strong>{format(last)} m</strong><p>Nivel la t=70 s</p></div></div>
-      <p className="math">S·L̇=Fₐ−Fₑ₀−kL(L−L₀)</p><p className="muted">Model de curs pentru kL=0 și aproximare locală pentru kL&gt;0. L₀ este și nivelul de pornire. Graficul oprește scăderea la golire. Nu include preaplin sau curbă de calibrare. Dacă variația e mare față de L₀, verifică întâi dacă aproximarea locală rămâne justificată.</p>
+      <p className="math"><MathExpression latex={String.raw`S\dot L=F_a-F_{e0}-k_L(L-L_0)`} display/></p><p className="muted">Model de curs pentru kL=0 și aproximare locală pentru kL&gt;0. L₀ este și nivelul de pornire. Graficul oprește scăderea la golire. Nu include preaplin sau curbă de calibrare. Dacă variația e mare față de L₀, verifică întâi dacă aproximarea locală rămâne justificată.</p>
     </div></div>
   </div>;
 }
@@ -142,7 +144,7 @@ function Lags({mode,record}:SimProps) {
       <Slider name="Treaptă u" min={.25} max={2} step={.05} value={r} change={setR}/>
       <button className="secondary" onClick={()=>{setA(2);setB(4);setR(1);}}>Resetează experimentul</button>
     </div><div className="lab-plot"><Chart xLabel="t [s]" yLabel="Δy" marker={a} series={[{name:"Un element PT1",color:palette.y,points},{name:"Două PT1 în serie",color:palette.r,points:two}]}/>
-      <p className="math">G₁(s)=1/(1+T₁s) · G₂(s)=1/[(1+T₁s)(1+T₂s)]</p>
+      <p className="math"><MathExpression latex={String.raw`G_1(s)=\frac{1}{1+T_1s},\quad G_2(s)=\frac{1}{(1+T_1s)(1+T_2s)}`} display/></p>
       <p className="muted">Condițiile inițiale sunt nule. Două constante pozitive în serie sunt un caz de ordinul doi fără oscilații. Curbele ilustrează calitativ alegerea unui senzor apropiat sau îndepărtat de elementul Peltier.</p></div></div>
   </div>;
 }
@@ -165,7 +167,9 @@ function Fuzzy({mode,record}:SimProps) {
       <button className="secondary" onClick={()=>{setTemp(.35);setRisk(.25);select(0);}}>Resetează experimentul</button>
     </div><div className="lab-plot"><Chart xLabel="corecție normalizată" yLabel="μ" marker={result.centroid} series={[{name:"Ieșire agregată",color:palette.y,points:result.aggregated}]}/>
       <div className="selection">{rules.map((rule,i)=><button key={rule} className={selected===i?"active":""} onClick={()=>select(i)}>{rule} · {format(result.rules[i])}</button>)}</div>
-      <p className="math">AND=min · agregare=max · c=Σ(xμ)/Σμ ≈ {format(result.centroid)}</p>
+      <p className="math">AND prin minim · agregare prin maxim
+        <MathExpression latex={String.raw`c=\frac{\sum_i x_i\mu_i}{\sum_i \mu_i}\approx ${format(result.centroid).replace(",", "{,}")}`} display/>
+      </p>
       <p className="muted">Demonstrator static. Intrările pornesc la 0,35 și 0,25. Funcțiile μ pentru „mic” și „mare” sunt 1−x și x; defuzificarea folosește centroidul cu integrare trapezoidală. Valorile și cele patru reguli sunt alese didactic. S04 descrie bazele industriale de 225 și 75 de reguli.</p></div></div>
   </div>;
 }
