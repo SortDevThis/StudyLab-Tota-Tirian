@@ -7,15 +7,14 @@
 **Intuitiv.** Dacă într-un rezervor intră mai multă apă decât iese, nivelul urcă. Pentru menținerea țintei ai nevoie de o măsurare, o comparație și o acțiune. Controlul în buclă deschisă aplică o comandă fără să o corecteze din ieșirea măsurată. În buclă închisă regulatorul reacționează la eroare.
 
 ```text
-w → [Σ +,−] → e → [Regulator] → u → [Actuator] → [Proces] → y
-       ↑                                           ↑         │
-       └────────────── [Traductor] ◄───────────────┼─────────┘
-                                                   z
+w → [EC] → a → [RG] → c → [E] → m → [P] → y_m
+z → [N] → y_z
+y = y_m + y_z     y → [M] → r     a = w − r
 ```
 
 **La examen.** Sistemul fizic are intrări, ieșiri, stare și condiții inițiale. Regimul liber provine din starea inițială, cu intrare nulă. Regimul forțat provine din intrare, cu stare inițială nulă. Modelul intrare–stare–ieșire liniar invariant este ẋ = Ax + Bu, y = Cx + Du. A descrie dinamica internă, B efectul intrărilor, C maparea stării spre ieșire, D canalul direct. Liniarizezi în vecinătatea unui echilibru folosind variațiile și derivatele de ordinul întâi. G(s) = Y(s)/U(s) în cazul SISO, cu condiții inițiale nule. [S01 pp. 3–12](SOURCE_INDEX.md#inventarul-surselor--automatizări-industriale)
 
-În serie înmulțești transferurile, în paralel aduni algebric. Cu G pe calea directă și H pe reacție, Tᵣ = G/(1+GH). Pentru o perturbație aditivă la ieșire, T_z = 1/(1+GH). Cu perturbarea la intrarea procesului P și G = RP, T_z = P/(1+RPH). Identifică mai întâi punctul de injecție. În GUNT, W = țintă, X = măsurare, E = eroare, Y = comandă, Z = perturbare. [S01 pp. 17–18 și S11 pp. 11–12](SOURCE_INDEX.md)
+În schema SAR a cursului, EC este elementul de comparație, RG regulatorul, E elementul de execuție, P canalul de comandă, N canalul perturbator, iar M elementul de măsurare. Calea directă are G_d = G_R·G_E·G_P, bucla G₀ = G_d·G_M. Transferul de la referință este G_w = G_d/(1+G₀), iar transferul de la perturbație este G_z = G_N/(1+G₀). N produce y_z, care se adună la y_m la ieșire. În simulatorul GUNT, Z se aplică după regulator și înaintea procesului. Acolo W = referință, X = măsurare, E = eroare, Y = comandă. [S01 pp. 8, 17–18 și S11 pp. 11–12](SOURCE_INDEX.md)
 
 **Exemplul 1 · reacție.** G = 6/(1+2s), H = 1. Înlocuiești în G/(1+G), înmulțești sus și jos cu 1+2s și obții 6/(7+2s). Câștigul static este 6/7, T = 2/7 s, polul −3,5 s⁻¹. La treaptă de amplitudine 1, eroarea finală este 1/7. [S01 p. 17](SOURCE_INDEX.md)
 

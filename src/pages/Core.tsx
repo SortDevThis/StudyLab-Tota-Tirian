@@ -97,7 +97,7 @@ const practical: Record<string,string> = {
   termic: "laborator/rt040", concentratie: "formule/mix-steady", actionari: "laborator/rt050",
   masurare: "formule/loop-current", ierarhie: "scheme/hierarchy", digital: "formule/pid-step",
   identificare: "laborator/lags", coordonare: "scheme/hierarchy", turnare: "scheme/casting",
-  rn: "scheme/rnsdf", rnsdf: "formule/cast-speed",
+  rn: "scheme/rn", rnsdf: "formule/cast-speed",
 };
 const statusText = { mastered: "Stăpânit", weak: "De repetat", practicing: "În lucru", new: "Nou" };
 

@@ -1,51 +1,93 @@
 import { useId, useState } from "react";
 import { diagrams } from "../data/diagrams";
-import type { Scheme, Signal } from "../data/diagrams";
+import type { Block, Point, Port, Scheme, Signal } from "../data/diagrams";
 import { Chart, palette } from "./Chart";
 import { Panel, Source } from "./Shared";
 import { shuffle } from "../engines/study";
 import type { Attempt } from "../engines/study";
 
-const half = 57;
+const halfWidth = 62;
+const halfHeight = 24;
+function anchor(block: Block, port: Port, arrow = false, offset = 0): Point {
+  const horizontal = halfWidth + (arrow ? 3 : 0);
+  const vertical = halfHeight + (arrow ? 3 : 0);
+  switch (port) {
+    case "left": return [block.x - horizontal, block.y + offset];
+    case "right": return [block.x + horizontal, block.y + offset];
+    case "top": return [block.x + offset, block.y - vertical];
+    case "bottom": return [block.x + offset, block.y + vertical];
+  }
+}
+
 function geometry(scheme: Scheme, link: Signal) {
-  const a=scheme.blocks[link.from], b=scheme.blocks[link.to];
-  if (link.route==="vertical") return {d:`M${a.x} ${a.y-19}V${b.y+22}`,x:a.x+16,y:(a.y+b.y)/2};
-  if (link.route==="below" && a.y===b.y) {
-    const y= a.x-b.x > 500 ? 217 : 147;
-    return {d:`M${a.x} ${a.y+19}V${y}H${b.x}V${b.y+22}`,x:(a.x+b.x)/2,y:y-5};
+  const start = anchor(scheme.blocks[link.from], link.fromPort, false, link.fromOffset);
+  const end = anchor(scheme.blocks[link.to], link.toPort, true);
+  const points = [start, ...link.via, end];
+  let bestLength = -1;
+  let label = {x: 0, y: 0, align: "middle" as "middle" | "start"};
+  points.slice(1).forEach(([x, y], i) => {
+    const [prevX, prevY] = points[i];
+    const isHorizontal = y === prevY;
+    const length = Math.hypot(x - prevX, y - prevY);
+    if (length <= bestLength) return;
+    bestLength = length;
+    label = isHorizontal
+      ? {x: (x + prevX) / 2, y: y - 9, align: "middle"}
+      : {x: (x + prevX) / 2 + 7, y: (y + prevY) / 2 - 3, align: "start"};
+  });
+  if (points.length === 2 && start[1] === end[1]) label.y -= halfHeight + 1;
+  return {d: "M" + points.map(([x, y]) => `${x} ${y}`).join("L"), ...label};
+}
+
+function wrapName(name: string) {
+  if (name.length <= 20) return [name];
+  const words = name.split(" ");
+  const midpoint = name.length / 2;
+  let index = 1;
+  let distance = Infinity;
+  for (let split = 1; split < words.length; split++) {
+    const candidate = Math.abs(words.slice(0, split).join(" ").length - midpoint);
+    if (candidate < distance) {
+      distance = candidate;
+      index = split;
+    }
   }
-  if (link.route==="below") {
-    const mid=a.y>b.y ? a.y+29 : b.y;
-    const endY=a.y>b.y ? b.y+22 : b.y;
-    const endX=a.y>b.y ? b.x : b.x+half+4;
-    return {d:`M${a.x} ${a.y+19}V${mid}H${endX}V${endY}`,x:(a.x+endX)/2,y:mid-5};
-  }
-  if (link.route==="above") {
-    const mid=Math.min(a.y,b.y) - (a.y>b.y ? 29 : -28);
-    return {d:`M${a.x} ${a.y+(a.y>b.y?-19:19)}V${mid}H${b.x}V${a.y>b.y? b.y-22:b.y-22}`,x:(a.x+b.x)/2,y:mid-4};
-  }
-  return { d:`M${a.x+half} ${a.y}H${b.x-half-4}`, x:(a.x+b.x)/2, y:a.y-23 };
+  return [words.slice(0, index).join(" "), words.slice(index).join(" ")].filter(Boolean);
+}
+
+function SvgNotation({ text }: { text: string }) {
+  return <>{text.split(/(_[A-Za-z])/).map((part, index) => index % 2
+    ? <tspan key={index} baselineShift="sub" fontSize="75%">{part.slice(1)}</tspan>
+    : <tspan key={index}>{part}</tspan>)}</>;
 }
 
 export function Schematic({ scheme, hidden=false, active=null, focus=null, moving=false, onPick }: {
   scheme: Scheme; hidden?: boolean; active?: number | null; focus?: number | null; moving?: boolean; onPick?: (i: number)=>void;
 }) {
   const marker = useId();
-  return <div className="diagram-scroll"><svg className="diagram" viewBox="0 0 792 235" role="group" aria-label={scheme.title}>
+  return <div className="diagram-scroll"><svg className="diagram" viewBox={`0 0 980 ${scheme.height ?? 260}`} role="group" aria-label={scheme.title}>
     <defs><marker id={marker} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="m1 1 6 3-6 3" fill="none" stroke="#87c7c1"/></marker></defs>
     {scheme.signals.map((link,index) => {
       const arrow=geometry(scheme,link);
       return <g key={index}><path d={arrow.d} fill="none" className="signal" markerEnd={`url(#${marker})`}/>
         {moving && <path d={arrow.d} fill="none" className="signal moving"/>}
-        {link.label && <text x={arrow.x} y={arrow.y} className="signal-label" textAnchor="middle">{link.label}</text>}
+        {!hidden && link.label && <text x={arrow.x} y={arrow.y} className="signal-label" textAnchor={arrow.align}><SvgNotation text={link.label}/></text>}
       </g>;
     })}
     {scheme.blocks.map((block,i) => {
-      const name=focus===i ? "?" : hidden ? String(i+1) : block.name;
-      return <g key={block.name} className={"diagram-node "+(active===i||focus===i?"picked":"")}
-        role={onPick?"button":undefined} tabIndex={onPick?0:undefined} aria-label={hidden || focus===i ? "Bloc "+(i+1) : block.name}
+      const concealed = hidden || focus === i;
+      const headline = focus === i ? "?" : hidden ? String(i + 1) : block.notation;
+      const names = concealed ? [] : wrapName(block.notation ? "(" + block.name + ")" : block.name);
+      return <g key={i} className={"diagram-node "+(active===i||focus===i?"picked":"")}
+        role={onPick?"button":undefined} tabIndex={onPick?0:undefined}
+        aria-label={concealed ? "Bloc "+(i+1) : block.notation ? block.notation+" ("+block.name+")" : block.name}
         onClick={onPick ? ()=>onPick(i) : undefined} onKeyDown={onPick ? event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onPick(i);}}:undefined}>
-        <rect x={block.x-half} y={block.y-19} width={half*2} height={38} rx={8}/><text x={block.x} y={block.y+4} textAnchor="middle">{name}</text>
+        <rect x={block.x-halfWidth} y={block.y-halfHeight} width={halfWidth*2} height={halfHeight*2} rx={8}/>
+        {headline && <text x={block.x} y={block.y + (concealed ? 5 : -7)} className="block-notation" textAnchor="middle"><SvgNotation text={headline}/></text>}
+        {names.length > 0 && <text x={block.x} y={block.y + (headline ? 7 : names.length === 2 ? -1 : 4)}
+          className={headline ? "block-caption" : "block-name"} textAnchor="middle">
+          {names.map((line, index) => <tspan key={index} x={block.x} dy={index === 0 ? 0 : 11}>{line}</tspan>)}
+        </text>}
       </g>;
     })}
   </svg></div>;
@@ -69,7 +111,11 @@ export function Exhibit({ id, test=false }: { id: string; test?: boolean }) {
     <div className="actions no-print"><button className="secondary small" onClick={()=>{setHidden(!hidden);setPicked(null);}} aria-pressed={hidden}>{hidden?"Arată etichetele":"Ascunde etichetele"}</button>
       <button className="secondary small" onClick={()=>setMoving(!moving)} aria-pressed={moving}>{moving?"Oprește semnalele":"Urmărește semnalele"}</button></div>
     <Schematic scheme={scheme} onPick={setPicked} active={picked} hidden={hidden} moving={moving}/>
+    {!hidden && scheme.glossary && <ul className="diagram-glossary" aria-label="Legenda notațiilor">
+      {scheme.glossary.map(([notation,name])=><li key={notation}><strong>{notation}</strong> ({name})</li>)}
+    </ul>}
     <p className="diagram-info no-print" aria-live="polite">{picked===null?"Alege un bloc pentru a citi rolul său.":hidden?"Bloc "+(picked+1)+" · "+scheme.blocks[picked].role:scheme.blocks[picked].name+" · "+scheme.blocks[picked].role}</p>
+    {!hidden && <p className="diagram-evidence">{scheme.evidence}</p>}
   </div>;
 }
 

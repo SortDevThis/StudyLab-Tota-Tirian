@@ -3,7 +3,7 @@ export const labGuides = [
     roles: "W/X nivel [cm], Y pompă, Z deschiderea evacuării. Senzorul de presiune reflectă coloana de lichid.",
     observation: "Din treapta manuală se observă o rampă până la preaplin. Comparația PI folosește în suport Kp=25 și Tn de 10 s, apoi 5 s." },
   { id: "rt020", title: "RT 020 · Debit", concept: "debit", diagram: "rt020", experiment: "loop", source: "S06 2–13",
-    roles: "X [L/h] de la senzorul cu turbină. Circuitul include electrovalvă proporțională și pompă.",
+    roles: "X [L/h] de la senzorul cu turbină. În fig. 2, Y comandă supapa (8), iar Z acționează asupra pompei (2).",
     observation: "Încercarea deschisă produce o schimbare rapidă de debit. Ideea se reproduce cu un PT1 rapid, fără a interpreta parametrii ca o calibrare a standului." },
   { id: "rt030", title: "RT 030 · Presiune", concept: "presiune", diagram: "rt030", experiment: "loop", source: "S07 2–8",
     roles: "X [bar] de la traductorul de presiune, Y comandă compresor, Z electrovalvă de evacuare.",

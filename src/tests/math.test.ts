@@ -10,7 +10,7 @@ const render = (latex: string) => katex.renderToString(latex, { output: "mathml"
 describe("Afișarea matematică", () => {
   it("randează fracțiile și indicii în exemplul cu reacție negativă", () => {
     const sar = lessons.find(lesson => lesson.id === "sar")!;
-    const math = /^\$\$(.*?)\$\$/.exec(sar.formula)![1];
+    const math = [...sar.formula.matchAll(/\$\$([\s\S]+?)\$\$/g)].map(match=>match[1]).join("\\quad ");
     expect(render(math)).toContain("<mfrac>");
     expect(render(math)).toContain("<msub>");
   });

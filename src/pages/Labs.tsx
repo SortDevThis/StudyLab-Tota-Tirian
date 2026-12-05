@@ -9,7 +9,7 @@ import type { LoopSettings, TankSettings } from "../simulations/models";
 import type { Attempt } from "../engines/study";
 
 const experiments = [
-  {id:"loop",title:"Bucla P / PI / PID",concept:"pid",diagram:"sar",source:"S01 8, 17–18; S02 11–12, 16; S03 2–5"},
+  {id:"loop",title:"Bucla P / PI / PID",concept:"pid",diagram:"gunt",source:"S11 11–12; S02 11–12, 16; S03 2–5"},
   {id:"tank",title:"Rezervor · I sau PT1",concept:"nivel",diagram:"tank",source:"S02 8–12; S05 2–5"},
   {id:"lags",title:"Identificare · PT1 și ordinul doi",concept:"pt1",diagram:"rt040",source:"S01 16; S08 3–4; S11 11"},
   {id:"fuzzy",title:"Fuzificare și reguli",concept:"fuzzy",diagram:"fuzzy",source:"S04 16–20"},
@@ -57,15 +57,15 @@ function Loop({mode,record,plant="PT1"}:SimProps & {plant?: LoopSettings["plant"
   function set<K extends keyof LoopSettings>(key:K,value:LoopSettings[K]) {update(previous=>({...previous,[key]:value}));}
   function reset() {update(base);setCursor(0);setPlay(false);advance(0);}
   const guide=[
-    {label:"Începe cu P",text:"Alege PT1 și regulator P. Pentru K=1 și Kp=1,6, estimează y∞≈0,615 la referința 1. Compară cu finalul curbei.",config:{...base,plant:"PT1",regulator:"P"} as LoopSettings},
+    {label:"Începe cu P",text:"Alege PT1 și regulator P. Pentru K=1 și Kp=1,6, estimează X∞≈0,615 la referința W=1. Compară cu finalul curbei.",config:{...base,plant:"PT1",regulator:"P"} as LoopSettings},
     {label:"Adaugă integrarea",text:"Alege PI cu Ti=4 s. Observă cum comanda atinge o valoare nenulă chiar când eroarea devine mică.",config:{...base,plant:"PT1",regulator:"PI"} as LoopSettings},
-    {label:"Introdu perturbația",text:"Setează d=−0,3 la 15 s. Urmărește semnalul de comandă și revenirea ieșirii în jurul referinței.",config:{...base,plant:"PT1",regulator:"PI",disturbance:-.3} as LoopSettings},
+    {label:"Introdu perturbația",text:"Setează Z=−0,3 la 15 s. Urmărește semnalul de comandă și revenirea ieșirii în jurul referinței.",config:{...base,plant:"PT1",regulator:"PI",disturbance:-.3} as LoopSettings},
   ];
   return <div className="lab-body">
     {mode==="guided"&&<div className="feedback"><strong>{step+1}/3 · {guide[step].label}</strong><p>{guide[step].text}</p>
       <div className="actions"><button className="secondary" onClick={()=>update(guide[step].config)}>Aplică valorile</button>
         <button className="text-button" onClick={()=>advance((step+1)%guide.length)}>Pasul următor</button></div></div>}
-    {mode==="challenge"&&<Challenge description="Alege planta PT1, păstrează r≈1 și introdu o perturbație de cel puțin −0,15 ca amplitudine. În ultimele 5 s, menține |r−y| sub 0,02." correct={challenge}
+    {mode==="challenge"&&<Challenge description="Alege planta PT1, păstrează W≈1 și setează Z≤−0,15. În ultimele 5 s, menține |W−X| sub 0,02." correct={challenge}
       value={"Eroarea la 45 s este "+format(lastError)+"."} onCheck={()=>record({id:"lab-loop",concept:"pid",kind:"simulation",mode:"laborator",correct:challenge,answer:"Eroare "+format(lastError),at:Date.now()})}/>}
     <div className="lab-layout"><div className="lab-controls">
       <div className="input-grid">
@@ -74,10 +74,10 @@ function Loop({mode,record,plant="PT1"}:SimProps & {plant?: LoopSettings["plant"
       <Slider name="Kp" min={0} max={8} step={.1} value={config.kp} change={v=>set("kp",v)}/>
       {config.regulator!=="P"&&<Slider name="Ti" unit="s" min={.2} max={12} step={.1} value={config.ti} change={v=>set("ti",v)}/>}
       {config.regulator==="PID"&&<Slider name="Td" unit="s" min={0} max={2} step={.05} value={config.td} change={v=>set("td",v)}/>}
-      <Slider name="Referință r" min={0} max={2} step={.05} value={config.reference} change={v=>set("reference",v)}/>
-      <Slider name="Perturbație d" min={-1} max={1} step={.05} value={config.disturbance} change={v=>set("disturbance",v)}/>
+      <Slider name="Referință W" min={0} max={2} step={.05} value={config.reference} change={v=>set("reference",v)}/>
+      <Slider name="Perturbație Z" min={-1} max={1} step={.05} value={config.disturbance} change={v=>set("disturbance",v)}/>
       <details><summary>Condiții inițiale și plantă</summary>
-        <Slider name="y(0)" min={-1} max={2} step={.05} value={config.initial} change={v=>set("initial",v)}/>
+        <Slider name="X(0)" min={-1} max={2} step={.05} value={config.initial} change={v=>set("initial",v)}/>
         <Slider name="Câștig plantă K" min={.1} max={3} step={.1} value={config.gain} change={v=>set("gain",v)}/>
         {config.plant==="PT1"&&<Slider name="Constanta plantei T" unit="s" min={.5} max={10} step={.1} value={config.tau} change={v=>set("tau",v)}/>}
         <Slider name="Limită comandă ±" min={.25} max={8} step={.25} value={config.limit} change={v=>set("limit",v)}/>
@@ -85,16 +85,16 @@ function Loop({mode,record,plant="PT1"}:SimProps & {plant?: LoopSettings["plant"
       </details><button className="secondary" onClick={reset}>Resetează experimentul</button>
     </div><div className="lab-plot">
       <Chart xLabel="t [s]" yLabel="amplitudine normalizată" marker={cursor} series={[
-        {name:"Ieșire y",color:palette.y,points:reduced}, {name:"Referință r",color:palette.r,points:reduced.map(p=>({...p,y:p.r})),dash:true},
-        {name:"Comandă u",color:palette.u,points:reduced.map(p=>({...p,y:p.u}))}, {name:"Perturbație d",color:palette.d,points:reduced.map(p=>({...p,y:p.d})),dash:true},
+        {name:"Ieșire X",color:palette.y,points:reduced}, {name:"Referință W",color:palette.r,points:reduced.map(p=>({...p,y:p.r})),dash:true},
+        {name:"Comandă Y",color:palette.u,points:reduced.map(p=>({...p,y:p.u}))}, {name:"Perturbație Z",color:palette.d,points:reduced.map(p=>({...p,y:p.d})),dash:true},
       ]}/>
       <div className="actions"><button className="secondary small" onClick={()=>{if(cursor>=config.duration)setCursor(0);setPlay(!play);}}>{play?"Pauză":"Redă experimentul"}</button>
-        <strong>t={format(cursor)} s · y={format(current.y)} · u={format(current.u)}</strong></div>
+        <strong>t={format(cursor)} s · X={format(current.y)} · Y={format(current.u)}</strong></div>
       <Slider name="Cursor" unit="s" min={0} max={config.duration} step={.1} value={cursor} change={setCursor}/>
-      <p className="muted" aria-live="polite">La {config.duration} s · y={format(final.y)} · eroare={format(config.reference-final.y)}{overshoot===null?"":" · vârf peste r="+format(overshoot)+"%"}</p>
-      <p className="math"><MathExpression latex={config.plant==="PT1" ? String.raw`T\dot y=K(u+d)-y` : String.raw`\dot y=K(u+d)`} display/>
-        <MathExpression latex={String.raw`e=r-y`}/> · Comanda este limitată la ±{format(config.limit)}.</p>
-      <p className="muted">Model pedagogic normalizat. Evoluția plantei între eșantioane este calculată exact pentru intrare constantă la pas de {format(config.dt)} s. I are protecție la acumulare în saturație, iar D filtrată acționează pe măsurare. Perturbația d se adaugă la intrarea plantei.</p>
+      <p className="muted" aria-live="polite">La {config.duration} s · X={format(final.y)} · E={format(config.reference-final.y)}{overshoot===null?"":" · vârf peste W="+format(overshoot)+"%"}</p>
+      <p className="math"><MathExpression latex={config.plant==="PT1" ? String.raw`T\dot X=K(Y+Z)-X` : String.raw`\dot X=K(Y+Z)`} display/>
+        <MathExpression latex={String.raw`E=W-X`}/> · Comanda este limitată la ±{format(config.limit)}.</p>
+      <p className="muted">Model pedagogic normalizat. Evoluția plantei între eșantioane este calculată exact pentru intrare constantă la pas de {format(config.dt)} s. I are protecție la acumulare în saturație, iar D filtrată acționează pe măsurare. Perturbația Z, cu semn, se adaugă la semnalul Y înainte de proces, ca topologie în S11 fig. 2.6.</p>
     </div></div>
   </div>;
 }

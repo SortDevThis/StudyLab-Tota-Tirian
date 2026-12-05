@@ -86,7 +86,8 @@ try {
 
   await nav("Laboratoare");
   await heading("Laboratoare virtuale");
-  await expect(page.getByText("y=0,6154",{exact:false}).first()).toBeVisible();
+  await expect(page.getByText("X=0,6154",{exact:false}).first()).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Bucla simulatorului GUNT"})).toBeVisible();
   await page.getByRole("combobox",{name:"Regulator",exact:true}).selectOption("PI");
   await expect(page.getByLabel("Ti",{exact:true})).toBeVisible();
   await button("Laborator ghidat").click();
@@ -109,11 +110,14 @@ try {
 
   await nav("Scheme interactive");
   await heading("Scheme interactive");
+  await expect(page.locator(".exhibit").getByRole("button",{name:"RG (regulator)",exact:true})).toBeVisible();
+  await expect(page.locator(".exhibit").getByText("(regulator)",{exact:true})).toBeVisible();
   await button("Ascunde etichetele").click();
   await expect(page.getByRole("button",{name:"Bloc 7",exact:true})).toBeVisible();
+  await expect(page.locator(".exhibit").getByRole("button",{name:"RG (regulator)",exact:true})).toHaveCount(0);
   await button("Arată etichetele").click();
-  await page.locator(".exhibit").getByRole("button",{name:"Traductor",exact:true}).click();
-  await expect(page.getByText("Traductor · Măsoară ieșirea",{exact:false})).toBeVisible();
+  await page.locator(".exhibit").getByRole("button",{name:"M (element de măsurare)",exact:true}).click();
+  await expect(page.getByText("element de măsurare · Măsoară ieșirea",{exact:false})).toBeVisible();
   await button("Mod examen").click();
   await page.locator(".panel").filter({has:page.getByRole("heading",{name:"Exersează schema"})}).getByRole("button",{name:"Bloc 7",exact:true}).click();
   await button("Verifică schema").click();

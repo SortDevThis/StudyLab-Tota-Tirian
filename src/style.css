@@ -222,9 +222,15 @@ input[type=range] { width: 100%; accent-color: var(--mint); cursor: ew-resize; }
 .chart figcaption i { display: inline-block; width: 12px; height: 3px; border-radius: 3px; }
 .exhibit { padding: 12px; background: #141b29; border: 1px solid #2b3950; border-radius: 12px; }
 .diagram-scroll { border-radius: 8px; background: #101927; overflow: auto; min-width: 0; }
-.diagram { min-width: 490px; width: 100%; height: auto; max-height: 260px; display: block; }
+.diagram { min-width: 690px; width: 100%; height: auto; display: block; }
 .diagram-node rect { fill: #182b3e; stroke: #5d8b98; stroke-width: 1.15; }
 .diagram-node text { fill: #e0f2fb; font-weight: 630; font-size: 12px; }
+.diagram-node .block-notation { font-size: 15px; font-weight: 730; }
+.diagram-node .block-caption { font-size: 11px; font-weight: 530; }
+.diagram-node .block-name { font-size: 11px; }
+.diagram-glossary { display: flex; flex-wrap: wrap; gap: .3rem .85rem; list-style: none; margin: 0; padding: 0; font-size: .82rem; color: var(--muted); }
+.diagram-glossary strong { color: var(--text); }
+.diagram-evidence { color: var(--muted); font-size: .84rem; }
 .diagram-node[role=button] { cursor: pointer; }
 .diagram-node[role=button]:hover rect, .diagram-node[role=button]:focus rect, .diagram-node.picked rect { stroke: #92f9df; fill: #28504c; stroke-width: 1.7; }
 .signal { stroke: #87c7c1; stroke-width: 1.35; opacity: .8; }
@@ -251,6 +257,7 @@ input[type=range] { width: 100%; accent-color: var(--mint); cursor: ew-resize; }
   .diagram-scroll, .exhibit { background: white; }
   .diagram-node rect { fill: #f1f5f6; stroke: #222; }
   .diagram-node text, .signal-label { fill: #111; }
+  .diagram-glossary, .diagram-glossary strong, .diagram-evidence { color: #222; }
   .signal { stroke: #444; }
 }
 

@@ -12,7 +12,7 @@
 - [Ghidul de examen](EXAM_MASTER.md), [prioritățile](EXAM_PRIORITIES.md), [harta materiei](CURRICULUM.md), [dependențele](CONCEPT_MAP.json) și [planul](PLAN.md).
 - 20 de lecții în română, 14 cu prioritate P0, diagnostic de 10 întrebări și 102 întrebări cu nivel, răspuns, explicație și sursă.
 - 10 calculatoare, mod invers, 9 subiecte practice cu câte 4 seturi de date, flashcards și progres pe baza exercițiilor.
-- Patru simulatoare numerice cu parametri, formule, ipoteze, mod ghidat și provocări. Șase fișe de stand, 13 scheme interactive, completare și reconstituire.
+- Patru simulatoare numerice cu parametri, formule, ipoteze, mod ghidat și provocări. Șase fișe de stand, 17 scheme interactive, completare și reconstituire.
 - Trei simulări de examen, examen oral, remediere din greșeli și fișe de 15/30/60 de minute. Aplicația rulează local fără servicii externe.
 
 ## Verificarea matematică și a datelor
@@ -48,3 +48,9 @@ Prima rulare a construit aplicația și a primit 404 la publicare, deoarece Page
 ## Notație matematică
 
 Lecțiile, calculele, problemele, laboratoarele și fișele de recapitulare afișează ecuațiile în MathML. Formulele lungi au spațiu propriu, iar notația scurtă se integrează în text. Am verificat exemplele și substituțiile cu KaTeX, compilarea, aplicația în browser și exporturile pentru arhiva offline și GitHub Pages. Testele au trecut 30/30.
+
+## Revizuirea schemelor după curs și laboratoare
+
+Cele 17 scheme arată notațiile din sursă cu denumiri sub simboluri și explicații cu pagini și figuri. Am separat SAR din S01 de simulatorul GUNT din S11, SC de DDC, regulatorul fuzzy generic de aplicația RN–SDF și identificarea neuronală de blocurile de corecție. Am armonizat lecția SAR, quizul, simulatorul și ghidul. Inventarul explică și traseele Y/Z la RT 020, cele trei canale ale RT 040 și interpretarea semnelor la PID incremental. Verificarea SHA-256 arată că toate cele 113 fișiere originale sunt neschimbate.
+
+Compilarea și testele au trecut 34/34. Verificarea în browser acoperă cele 17 scheme, ascunderea și examinarea blocurilor, simulatoarele, formatul mobil și modulele de evaluare.

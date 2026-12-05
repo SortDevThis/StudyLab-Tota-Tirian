@@ -31,9 +31,9 @@ Materialele provin din directorul de curs `tota-tirian`. Titlul disciplinei și 
 |---|---|---|
 | Presiune, masă și constanta gazului | S02 pp. 13–15 folosește M pentru masă și numește R universală | Fișa de presiune corectează dimensional. Scriem pV = mRₛT pentru masă, respectiv pV = nRT pentru moli. |
 | Concentrație, PID și PI | S02 pp. 25–27 menționează textual PID, apoi folosește o structură PI în calcul | Învățăm separat recomandarea textuală și formula din exemplul de acordare. La pp. 27–28, figura arată debitul de diluant în bucla internă. |
-| PID incremental și trapeze | S03 p. 3, relațiile (9) și (13), diferă la semnul termenului vechi. La p. 4 sunt notații tipărite neuniform | Derivarea din uₙ−uₙ₋₁ confirmă +C₃eₙ₋₂ din (13). Regula trapezului însumează eșantioanele la integrare. |
+| PID incremental și trapeze | La recitirea paginii S03 p. 3, atât (9), cât și (13) au plus la termenul cu eₙ₋₂. Fig. 1 de la p. 4 desenează ponderile fără a marca semnele complet. Relația (15) are semnul tipărit neuniform pentru eșantioanele trapezului. | Schema folosește +C₁, −C₂, +C₃ și K_R din (13); comanda se reconstruiește cu (11). Regula trapezului însumează eșantioanele adiacente la integrare. |
 | Kp de instabilitate, RT 010 / RT 040 | S05 și S08 p. 6 tipăresc „Kp > -50” în contexte cu încercări și convenții care cer clarificare | Semnalăm ambiguitatea. Pragul nu este folosit la calcule sau simulări. |
-| Actuator RT 020 | S06 p. 3 descrie valva proporțională și pompa, p. 4 numește pompa actuator | Schema le prezintă pe ambele. Identificăm concret canalul comenzii și canalul perturbației în fiecare încercare. p. 9 are o piesă incompletă din primul set PI. |
+| Actuator RT 020 | S06 p. 3, fig. 2, trasează Y spre supapa de reglare (8) și Z spre motorul pompei (2). Textul de la pp. 3–4 folosește neuniform «acționare» și Y în descrierea încercărilor. | Traseele din schema StudyLab urmează fig. 2. Pentru datele experimentale, păstrăm convenția descrisă la încercarea respectivă. p. 9 are o valoare incompletă din primul set PI. |
 | RT 030 | S07 pp. 1–2 conține „debitului” și legenda RT 310, dar figura și pp. 3–9 indică RT 030 de presiune | Păstrăm RT 030. La p. 8 suportul spune că două puncte ar fi acceptabil, dar preferă controlul continuu în caz de dubiu. |
 | Perturbarea la RT 040 | S08 pp. 8–9 combină convenții de ventilator și legenda din figură | Urmărim schimbarea lui Z și răspunsul, iar sensul fizic exact se leagă de configurația standului. |
 | Set PI RT 060 | S10 pp. 5–6 dă 30 și 2 s în protocol, 25 și 5 în concluzii | Le consemnăm separat. |
@@ -41,3 +41,14 @@ Materialele provin din directorul de curs `tota-tirian`. Titlul disciplinei și 
 | Fuzzy și probabilitate | S04 pp. 16, 19 descrie apartenența și folosește uneori limbaj probabilistic | μ este grad de apartenență la un termen lingvistic. Fragmentul nu furnizează bazele complete și seriile de validare necesare reproducerii industriale. |
 
 Validarea surselor este limitată la fișierele furnizate și la paginile lizibile. Modelul de studiu, exercițiile și punctajele elaborate de StudyLab sunt marcate pedagogic.
+
+## Decizii de reprezentare a schemelor
+
+| Sursă | Ce a fost aliniat în StudyLab |
+|---|---|
+| S01 pp. 8 și 18 | SAR folosește EC, RG, E, P, N, M; pe săgeți apar w, a, c, m, yₘ, y_z, y, r. Canalul z → N contribuie la ieșire în sumator. Pentru G_z păstrăm egalitatea din derivarea de la p. 18; ultima linie de relații are un semn „+” tipărit în locul egalității. |
+| S11 pp. 11–12, fig. 2.6 | Bucla virtuală GUNT este distinctă de SAR din S01. Are W, E, Y, Z, X și blocurile G_R(s), G_S(s). Modelul StudyLab aplică Z cu semn la intrarea în proces; documentul exprimă Y și Z în procente. |
+| S02 pp. 21–22, fig. 2.11–2.13 | TRC trimite referința către FRC. Se întorc Tₑ în bucla externă și Fₐ în bucla internă. Am păstrat Fₚ, Tₚ ca intrare a produsului și am lăsat compensarea de raport la fig. 2.12. |
+| S03 pp. 1, 3–4, 17–18 | Diagrame distincte pentru ierarhie, SC și DDC. Pe SC calculatorul trimite referințe regulatoarelor Cᵢ. În DDC figurăm explicit u și y. În schema incrementală, semnele ponderilor provin din (13). |
+| S04 pp. 3–5, 12–13, 17–18, 20, 22–23 | Traseul fizic păstrează denumirile instalației. RSD și RS au schema lor. Regulatorul fuzzy generic urmează w, y → x → u → u*, în timp ce aplicația RN–SDF folosește q, v, T, RT și calculează q_c și v_c. Temperatura T din distribuitor este o intrare diferită de măsurările din peretele cristalizorului. |
+| S05–S10 pp. 2–3 | Schemele de stand redau traseele funcționale, numerele componentei sau notația de pe diagramă. RT 040 păstrează X1, X2 și X3, iar RT 060 nu primește o ramură Z în reconstrucție, deoarece fig. 2 arată numai Y și X. |
